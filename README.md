@@ -1,188 +1,265 @@
 # 🛡️ Project Argus
 
-**AI-Powered Rental Scam Detection for Indian Cities**
+**AI-Powered Rental Scam Detection for Indian Housing Platforms**
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.109-009688?logo=fastapi)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)](https://react.dev)
-[![AWS](https://img.shields.io/badge/AWS-DynamoDB%20|%20Bedrock%20|%20AppRunner-FF9900?logo=amazonaws)](https://aws.amazon.com)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-IsolationForest-F7931E?logo=scikitlearn)](https://scikit-learn.org)
+> Protecting renters from fraud through multi-signal AI verification in under 10 seconds.
 
 ---
 
 ## The Problem
 
-Every year, **₹500 Crore** is lost to rental scams across Indian cities. 1 in 4 online rental listings are suspicious. Scammers use urgency tactics, fake images, and below-market pricing to trick renters into paying deposits for properties that don't exist.
+Every year, thousands of students, migrants, and working professionals in Indian cities lose money to rental scams. Fraudsters post fake listings with stolen images and unrealistic prices, demand advance payments, and disappear. Traditional verification is manual, slow, and ineffective at scale.
 
-## The Solution
+**The Impact:**
+- Students lose ₹50,000+ in advance payments to fake brokers
+- Migrants waste time and money on non-existent properties
+- Families face housing instability due to scams
+- Trust erodes in digital rental platforms
 
-Project Argus analyzes rental listings using a **5-stage AI pipeline** that combines machine learning anomaly detection with large language model explanations. Paste a 99acres listing URL and get a risk assessment in under 10 seconds.
-
----
-
-## Architecture
-
-```
-┌──────────────────────────────────────────────────────────────┐
-│                     React Frontend                           │
-│              (Vite + Tailwind + GSAP Animations)             │
-└──────────────────────┬───────────────────────────────────────┘
-                       │ HTTPS
-┌──────────────────────▼───────────────────────────────────────┐
-│                    FastAPI Backend                            │
-│                                                              │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌─────────────┐ │
-│  │ Stage 1  │→ │ Stage 2  │→ │ Stage 3  │→ │  Stage 4    │ │
-│  │ Scraper  │  │ Feature  │  │ ML Model │  │ LLM Explain │ │
-│  │Playwright│  │ Engineer │  │ Isolation│  │ OpenRouter  │ │
-│  │ + BS4    │  │ Pandas   │  │ Forest   │  │ (Claude)    │ │
-│  └──────────┘  └──────────┘  └──────────┘  └─────────────┘ │
-│                                                     │        │
-│                                              ┌──────▼──────┐ │
-│                                              │  Stage 5    │ │
-│                                              │  DynamoDB   │ │
-│                                              │  Storage    │ │
-│                                              └─────────────┘ │
-└──────────────────────────────────────────────────────────────┘
-```
+Renters lack tools to verify listings before making financial commitments, leaving them vulnerable to sophisticated fraud schemes.
 
 ---
 
-## Tech Stack
+## Our Solution
 
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 18, Vite, Tailwind CSS v4, GSAP, Lucide Icons |
-| Backend | FastAPI, Python 3.11, Uvicorn |
-| ML | scikit-learn (Isolation Forest), Pandas, NumPy |
-| AI/LLM | OpenRouter (Qwen 235B), AWS Bedrock (Claude Sonnet) |
-| Database | AWS DynamoDB |
-| Scraping | Playwright, BeautifulSoup4, lxml |
-| Deployment | AWS App Runner, AWS Amplify |
+Project Argus is an AI-powered fraud detection platform that analyzes rental listings in real-time, providing renters with actionable risk assessments before they engage with potentially fraudulent properties.
 
----
-
-## How to Run Locally
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-- Git
-
-### 1. Clone the repository
-```bash
-git clone https://github.com/keeertu/project-argus.git
-cd project-argus
-```
-
-### 2. Backend setup
-```bash
-cd backend
-python -m venv venv
-venv\Scripts\activate        # Windows
-# source venv/bin/activate   # macOS/Linux
-
-pip install -r requirements.txt
-playwright install chromium
-```
-
-### 3. Create environment file
-Create `backend/.env`:
-```env
-AWS_ACCESS_KEY_ID=<your-key>
-AWS_SECRET_ACCESS_KEY=<your-secret>
-AWS_REGION=us-east-1
-DYNAMODB_TABLE=argus-submissions
-BEDROCK_MODEL_ID=us.anthropic.claude-3-5-sonnet-20241022-v2:0
-OPENROUTER_API_KEY=<your-openrouter-key>
-```
-
-### 4. Start the backend
-```bash
-python -m uvicorn main:app --port 8080
-```
-API docs: http://localhost:8080/docs
-
-### 5. Frontend setup
-```bash
-cd ../frontend
-npm install
-npm run dev
-```
-App: http://localhost:3000
+**How It Works:**
+1. User submits rental listing URL from 99acres, Housing.com, NoBroker, or MagicBricks
+2. System extracts listing data (price, images, description, contact info)
+3. Four AI detection engines analyze fraud indicators in parallel
+4. Machine learning model generates comprehensive risk score (0-100)
+5. AI provides detailed explanations of detected fraud signals
+6. User receives clear recommendations on how to proceed safely
 
 ---
 
-## AWS Deployment
+## Example Scam Detection
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for complete step-by-step deployment instructions covering:
-- DynamoDB table setup
-- App Runner backend deployment
-- Amplify frontend deployment
-- IAM permissions configuration
+**Listing Details:**
+- **Price**: ₹12,000/month
+- **Market Median**: ₹25,000/month
+- **Location**: Koramangala, Bangalore
+
+**Detected Signals:**
+- ⚠️ Price anomaly (-52% below market)
+- ⚠️ Urgency language detected ("urgent", "token required")
+- ⚠️ Image reused across 3 other listings
+- ⚠️ Broker posted 47 listings with same phone number
+
+**Final Risk Score: 85 / 100 (High Scam Risk)**
+
+**Recommendation:**
+> Do not send any advance payment. Verify property exists in person before any payment. Video call the landlord and ask them to show the property live. Report this listing if confirmed scam.
+
+---
+
+## Key Features
+
+### 🔍 Price Anomaly Detection
+Compares listing prices against regional market benchmarks using IsolationForest ML. Detects unrealistically low prices that indicate scam bait tactics.
+
+### 🖼️ Image Similarity Detection
+Identifies reused or stolen images across multiple listings using computer vision. Scammers often copy images from legitimate properties.
+
+### 📝 Scam Language Detection
+Analyzes descriptions for high-pressure urgency tactics and suspicious keywords using AWS Bedrock (Claude 3.5).
+
+### 📞 Broker Behavior Pattern Detection
+Tracks phone number reuse across listings to identify mass-listing fraud operations.
+
+### 🎯 Explainable AI Risk Scoring
+Multi-signal fraud scoring combines all detection engines into a single, normalized risk score with clear classification and human-readable explanations.
+
+### ⚡ Real-Time Verification
+Complete analysis in under 10 seconds through parallel AI engine execution and serverless infrastructure.
+
+---
+
+## System Architecture
+
+```
+User → React Frontend → FastAPI Backend → AI Detection Engines → Risk Scoring → Dashboard
+                                              ├─ Price Anomaly (IsolationForest)
+                                              ├─ Image Similarity (AWS Bedrock)
+                                              ├─ Scam Language (NLP + Claude)
+                                              └─ Broker Patterns (Historical DB)
+```
+
+**Architecture Highlights:**
+- Serverless AWS Lambda for auto-scaling compute
+- Parallel processing: All detection engines run simultaneously
+- Explainable AI: OpenRouter LLM generates forensic explanations
+- Fast: Sub-10-second analysis through optimized pipeline
+
+---
+
+## Technology Stack
+
+**Frontend:**
+- React + Vite + Tailwind CSS
+- GSAP + Framer Motion (animations)
+
+**Backend:**
+- Python 3.11 + FastAPI
+- Uvicorn (ASGI server)
+
+**AI/ML:**
+- IsolationForest (anomaly detection)
+- NLP analysis (scam language detection)
+- AWS Bedrock (Claude 3.5 for text/image analysis)
+- OpenRouter (Claude 3.5 Haiku for explanations)
+
+**Cloud:**
+- AWS Lambda (serverless compute)
+- DynamoDB (NoSQL database)
+- S3 (image storage)
+- CloudFront (CDN)
 
 ---
 
 ## Demo
 
-See [HACKATHON_DEMO.md](HACKATHON_DEMO.md) for demo script, expected outputs, and Q&A preparation.
+🎥 **Live Prototype**: https://main.d1js1gkkukvmm8.amplifyapp.com/
 
-### Test URLs
+📹 **Demo Video**: https://drive.google.com/file/d/1n6av-PQ1e98rJhaIsJ-TnesNo-RkW7ff/view
 
-| URL | Expected Score | Expected Level |
-|-----|---------------|----------------|
-| [R88345030](https://www.99acres.com/4-bhk-bedroom-independent-house-villa-for-rent-in-dodsworth-layout-bangalore-east-6500-sq-ft-spid-R88345030) | 15 | Likely Genuine |
-| [H89314277](https://www.99acres.com/3-bhk-bedroom-apartment-flat-for-rent-in-total-environment-pursuit-of-a-radical-rhapsody-hoodi-bangalore-east-4303-sq-ft-spid-H89314277) | 92 | High Risk |
+💻 **GitHub**: https://github.com/keeertu/project-argus
+
+**Try These Test Cases:**
+- High Risk Listing: Price 52% below market + urgency language + broker has 47 listings
+- Suspicious Listing: Moderate price deviation + some urgency keywords
+- Low Risk Listing: Market-rate pricing + professional description
 
 ---
 
-## Project Structure
+## Personal Story
+
+Project Argus was created after observing how frequently renters in Indian cities fall victim to fake listings demanding advance payments. Students and migrants moving to new cities are especially vulnerable—they're unfamiliar with local market rates, under time pressure, and often make decisions remotely.
+
+I witnessed friends lose ₹50,000+ to scammers who disappeared after receiving "token amounts." The goal of Argus is to provide a fast AI verification layer that helps renters identify scams before financial loss occurs. By making AI-powered scam detection accessible, transparent, and free, we can level the playing field and restore trust in India's digital housing marketplace.
+
+— Keerat Khanuja
+
+---
+
+## Future Vision
+
+### Phase 1: Enhanced Detection
+- Custom deep learning models for image analysis
+- Advanced NLP using transformer models
+- Historical fraud pattern database
+- Broker reputation scoring system
+
+### Phase 2: Platform Expansion
+- Browser extension for one-click verification
+- Mobile apps (iOS & Android)
+- WhatsApp bot integration
+- Support for additional rental platforms
+
+### Phase 3: Community Features
+- User-reported scam database
+- Community verification system
+- Broker reviews and ratings
+- Verified landlord badges
+
+### Phase 4: Enterprise Integration
+- API for rental platforms to integrate Argus
+- White-label solutions for property portals
+- Real-time fraud monitoring dashboards
+
+---
+
+## Documentation
+
+- [Architecture](docs/architecture.md) - Technical architecture and AI pipeline
+- [Product](docs/product.md) - Product design and requirements
+
+---
+
+## Quick Start
+
+### Prerequisites
+- Python 3.11+
+- Node.js 18+
+
+### Local Development
+
+**Backend:**
+```bash
+cd backend
+pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Visit `http://localhost:5173` to use the application.
+
+---
+
+## Repository Structure
 
 ```
 project-argus/
-├── backend/
-│   ├── main.py                  # FastAPI app entry point
-│   ├── routers/                 # API endpoints
-│   │   ├── analyze.py           # /analyze/url, /analyze/
-│   │   └── submissions.py       # /submissions/
-│   ├── services/                # Business logic
-│   │   ├── argus_service.py     # Pipeline orchestration + score normalization
-│   │   ├── text_engine.py       # Bedrock text analysis
-│   │   └── image_engine.py      # Bedrock image analysis
-│   ├── ai_layer/                # 5-stage ML pipeline
-│   │   ├── pipeline.py          # Pipeline orchestrator
-│   │   ├── input/               # URL analysis + scraping
-│   │   ├── preprocessing/       # Feature engineering
-│   │   ├── ml_model/            # Isolation Forest
-│   │   ├── predictor/           # Inference
-│   │   └── llm_explainer/       # OpenRouter / Bedrock LLM
-│   ├── data/                    # Price benchmarks
-│   ├── setup_aws.py             # DynamoDB table creation
-│   └── requirements.txt
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx              # Main application
-│   │   ├── api/argus.js         # API client
-│   │   ├── components/          # React components
-│   │   └── styles/              # Global CSS + Tailwind
-│   └── package.json
-├── .gitignore
-├── DEPLOYMENT.md
-├── HACKATHON_DEMO.md
-├── CHECKLIST.md
-└── README.md
+├── backend/                 # FastAPI service
+│   ├── ai_layer/           # 5-stage ML pipeline
+│   ├── services/           # Detection engines
+│   └── routers/            # API endpoints
+├── frontend/               # React dashboard
+│   └── src/components/     # UI components
+├── docs/                   # Documentation
+│   ├── architecture.md     # Technical architecture
+│   └── product.md          # Product design
+└── README.md              # This file
 ```
+
+---
+
+## Impact
+
+**Target Metrics (Year 1):**
+- Protect 100,000+ renters
+- Prevent ₹50 crore in fraud losses
+- Cover 10+ major Indian cities
+- Partner with 2+ rental platforms
 
 ---
 
 ## Team
 
-| Name | Role |
-|------|------|
-| Keertan | Lead Developer |
+**Keerat Khanuja**
+
+**Mohammad Ayaan**
+
+**Utsav Vardhana**
+
+**Rohit Nema**
+
 
 ---
 
 ## License
 
-MIT License — See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## Acknowledgments
+
+Built for AI for Bharat Hackathon | Inspired by real stories of rental fraud victims | Powered by open-source AI/ML technologies
+
+---
+
+<div align="center">
+
+**🛡️ Protecting India's Renters Through AI**
+
+[Live Demo](https://main.d1js1gkkukvmm8.amplifyapp.com/) • [Documentation](docs/architecture.md) • [Report Issue](https://github.com/keeertu/project-argus/issues)
+
+</div>
